@@ -7,59 +7,41 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>RetroKey Admin Login</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-        <style>
-            body {
-                background-color: #f8f9fa;
-                height: 100vh;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .login-card {
-                width: 100%;
-                max-width: 400px;
-                padding: 2rem;
-                border-radius: 1rem;
-                box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-                background: white;
-            }
-
-            .brand-logo {
-                font-family: 'Courier New', monospace;
-                font-weight: bold;
-                color: #d63384;
-                /* Bootstrap pink-600 */
-                text-align: center;
-                margin-bottom: 1.5rem;
-            }
-        </style>
+        <link href="${pageContext.request.contextPath}/css/style.css?v=2" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
     </head>
 
-    <body>
+    <body class="d-flex-center min-vh-100">
         <div class="login-card">
-            <h2 class="brand-logo">RETRO KEY +</h2>
-            <h4 class="text-center mb-4">Admin Login</h4>
+            <h2 class="brand-logo text-center mb-4" style="font-size: 2.5rem;">RETRO KEY +</h2>
+            <h4 class="text-center mb-4"
+                style="color: var(--text-secondary); font-family: 'Orbitron', sans-serif; letter-spacing: 2px;">
+                SYSTEM ACCESS</h4>
 
             <% if (request.getAttribute("error") !=null) { %>
-                <div class="alert alert-danger" role="alert">
+                <div class="alert alert-danger text-center" role="alert"
+                    style="background: rgba(255,0,0,0.1); border: 1px solid #f00; color: #ff4444; backdrop-filter: blur(5px);">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
                     <%= request.getAttribute("error") %>
                 </div>
                 <% } %>
 
                     <form action="${pageContext.request.contextPath}/admin/login" method="post">
-                        <div class="mb-3">
-                            <label for="username" class="form-label">Username</label>
-                            <input type="text" class="form-control" id="username" name="username"
-                                placeholder="Enter username" required>
+                        <div class="mb-4">
+                            <label for="username" class="form-label"
+                                style="color: var(--neon-cyan); letter-spacing: 1px;">OPERATOR ID</label>
+                            <input type="text" class="form-control form-control-lg" id="username" name="username"
+                                placeholder="ENTER ID" required style="text-transform: uppercase;">
                         </div>
-                        <div class="mb-3">
-                            <label for="password" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="password" name="password"
-                                placeholder="Enter password" required>
+                        <div class="mb-4">
+                            <label for="password" class="form-label"
+                                style="color: var(--neon-cyan); letter-spacing: 1px;">ACCESS CODE</label>
+                            <input type="password" class="form-control form-control-lg" id="password" name="password"
+                                placeholder="ENTER CODE" required>
                         </div>
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-primary btn-lg">Login</button>
+                        <div class="d-grid pt-3">
+                            <button type="submit" class="btn btn-primary btn-lg py-3"
+                                style="font-size: 1.2rem;">INITIALIZE SESSION</button>
                         </div>
                     </form>
         </div>

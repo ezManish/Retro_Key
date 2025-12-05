@@ -1,201 +1,173 @@
 # RetroKey - Mirror Typing Challenge
 
-A retro-themed typing game with **mirror-reversed text** to challenge your typing skills! Features a stunning neon-styled desktop GUI application and a web-based admin panel for managing game content.
+![RetroKey Banner](https://via.placeholder.com/1200x300/0a0a0a/00ffff?text=RetroKey+Mirror+Typing+Challenge)
+
+> **Challenge your brain with mirror-reversed text in a stunning neon-soaked environment.**
+
+RetroKey is a unique typing game designed to test your cognitive reflexes by presenting words in **mirror image**. Built with a robust Java Swing desktop client and a modern, retro-styled Web Admin Panel, it offers a complete arcade experience.
+
+---
 
 ## Features
 
-### Desktop Game (Swing GUI)
-- **Retro Neon Theme**: Dark background with vibrant cyan and pink neon colors
-- **Mirror Typing Challenge**: Type words shown in reverse/mirror text
-- **Multiple Difficulty Levels**: Easy, Medium, and Hard word sets
-- **Real-time Scoring**: Track your accuracy and speed
+### Desktop Game (The Arcade Experience)
+Immerse yourself in a distraction-free typing environment.
+*   **Mirror Typing Mechanic**: Words appear reversed (e.g., `OLLEH` for `HELLO`). Train your brain to decode and type instantly.
+*   **Dynamic Theme System**: Switch between three distinct visual styles:
+    *   **Cyberpunk**: High-contrast yellow and blue with glitch aesthetics.
+    *   **Vaporwave**: Soft pinks, purples, and nostalgic 80s vibes.
+    *   **Matrix**: The classic digital rain green and black.
+*   **Real-time Feedback**: Instant visual cues for correct/incorrect keystrokes.
+*   **Live Stats**: Track your WPM (Words Per Minute) and Accuracy as you play.
+*   **Custom Keybindings**: Remap essential keys like "Restart" or "Quit" to suit your playstyle.
 
-### Web Admin Panel
-- **Word Management**: Add, view, and delete words for the game
-- **Difficulty Classification**: Organize words by difficulty level
-- **Game Statistics**: View top 10 high scores with player performance metrics
-- **Visual Progress Bars**: Accuracy tracking with colorful indicators
+### Web Admin Panel (The Command Center)
+Manage the game backend with a beautiful, responsive web interface.
+*   **Modern Retro UI**: A completely redesigned interface featuring **Glassmorphism**, **Neon Glow effects**, and a "Holographic HUD" aesthetic.
+*   **Word Management**: CRUD (Create, Read, Update, Delete) operations for the game's vocabulary database.
+*   **Advanced Analytics**: Visual progress bars and charts to track player performance.
+*   **Leaderboards**: View and manage top high scores and accuracy ratings.
+*   **Secure Access**: Protected login system for administrators.
+
+---
 
 ## Technologies Used
 
-**Backend:**
-- Java 17
-- MySQL Database
-- Java Servlets & JSP
+### Backend Core
+*   **Java 17**: The foundation of the application.
+*   **MySQL 8.2+**: Robust relational database for storing words and scores.
+*   **JDBC**: For efficient database connectivity.
 
-**Desktop UI:**
-- Java Swing
+### Desktop Client
+*   **Java Swing**: Classic GUI toolkit for the game window.
+*   **FlatLaf 3.2.5**: Modern Look and Feel library for Swing to achieve the dark, flat aesthetic.
 
-**Web UI:**
-- HTML/CSS
+### Web Admin Portal
+*   **Java Servlets & JSP**: Server-side rendering for the admin panel.
+*   **HTML5 & CSS3**: Custom-built UI with CSS Variables, Flexbox/Grid, and Backdrop Filter effects.
+*   **Apache Tomcat 9**: Embedded servlet container (via Cargo plugin) for easy deployment.
 
-**Server:**
-- Apache Tomcat 9.x (Embedded via Cargo)
+### Build & Tools
+*   **Apache Maven**: Dependency management and build automation.
+*   **JUnit 4**: Unit testing framework.
 
-## Prerequisites
+---
 
-Before you begin, ensure you have the following installed:
-- **Java Development Kit (JDK) 17** or higher
-- **Apache Maven 3.6+**
-- **MySQL 8.0+**
-- Git (for cloning the repository)
+## Screenshots
 
-## Installation & Setup
+| Desktop Game - Gameplay | Desktop Game - Menu |
+|:---:|:---:|
+| ![Gameplay](https://via.placeholder.com/400x300/111/0ff?text=Gameplay+Shot) | ![Menu](https://via.placeholder.com/400x300/111/f0f?text=Menu+Shot) |
 
-### 1. Clone the Repository
+| Admin Dashboard | Stats Overview |
+|:---:|:---:|
+| ![Dashboard](https://via.placeholder.com/400x300/000/0f0?text=Admin+Dashboard) | ![Stats](https://via.placeholder.com/400x300/000/ff0?text=Stats+Page) |
+
+---
+
+## Getting Started
+
+### Prerequisites
+Ensure you have the following installed on your system:
+*   **Java Development Kit (JDK) 17** or higher
+*   **Apache Maven 3.6+**
+*   **MySQL Server 8.0+**
+*   **Git**
+
+### Installation
+
+1. **Clone the Repository**
+    ```bash
+    git clone https://github.com/ezManish/Retro_Key.git
+    cd RetroKey
+    ```
+
+2. **Database Setup**
+    Log in to MySQL and run the following script to initialize the database:
+    ```sql
+    CREATE DATABASE retrokey_db;
+    USE retrokey_db;
+
+    CREATE TABLE words (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        text VARCHAR(255) NOT NULL,
+        difficulty ENUM('EASY', 'MEDIUM', 'HARD') NOT NULL
+    );
+
+    CREATE TABLE game_results (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        player_id INT NOT NULL,
+        score INT NOT NULL,
+        accuracy DOUBLE NOT NULL,
+        played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    -- Seed initial data
+    INSERT INTO words (text, difficulty) VALUES ('JAVA', 'EASY'), ('RETRO', 'EASY'), ('NEON', 'MEDIUM'), ('CYBERPUNK', 'HARD');
+    ```
+
+3. **Configure Connection**
+    Open `src/main/java/com/retrokey/util/DBConnection.java` and update your credentials:
+    ```java
+    private static final String URL = "jdbc:mysql://localhost:3306/retrokey_db";
+    private static final String USER = "root"; // Your MySQL username
+    private static final String PASSWORD = "your_password"; // Your MySQL password
+    ```
+
+4. **Build the Project**
+    ```bash
+    mvn clean package
+    ```
+
+---
+
+## How to Run
+
+### Option 1: Desktop Game (Standalone)
+Run the game directly using the generated JAR file:
 ```bash
-git clone https://github.com/ezManish/Retro_Key.git
-cd RetroKey
+java -jar target/RetroKey-desktop.jar
 ```
 
-### 2. Database Setup
+### Option 2: Native Installer (Windows)
+Create a `.exe` installer for easy distribution:
+1.  Run the `package_app.bat` script in the root directory.
+2.  Find the installer in `target/installer/`.
+3.  Run it to install RetroKey on your system.
 
-Create the MySQL database and tables:
-
-```sql
--- Create database
-CREATE DATABASE retrokey_db;
-USE retrokey_db;
-
--- Create words table
-CREATE TABLE words (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    text VARCHAR(255) NOT NULL,
-    difficulty ENUM('EASY', 'MEDIUM', 'HARD') NOT NULL
-);
-
--- Create game_results table
-CREATE TABLE game_results (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    player_id INT NOT NULL,
-    score INT NOT NULL,
-    accuracy DOUBLE NOT NULL,
-    played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- Insert sample words
-INSERT INTO words (text, difficulty) VALUES
-('HELLO', 'EASY'),
-('WORLD', 'EASY'),
-('JAVA', 'EASY'),
-('PROGRAMMING', 'MEDIUM'),
-('ALGORITHM', 'MEDIUM'),
-('POLYMORPHISM', 'HARD'),
-('ENCAPSULATION', 'HARD');
-```
-
-### 3. Configure Database Connection
-
-Edit the database credentials in `src/main/java/com/retrokey/util/DBConnection.java`:
-
-```java
-private static final String URL = "jdbc:mysql://localhost:3306/retrokey_db";
-private static final String USER = "root";
-private static final String PASSWORD = "your_password_here";
-```
-
-### 4. Build the Project
-
+### Option 3: Web Admin Panel
+Start the embedded Tomcat server:
 ```bash
-mvn clean package
+mvn cargo:run
 ```
+*   **URL**: [http://localhost:9090/RetroKey/](http://localhost:9090/RetroKey/)
+*   **Default Login**: `admin` / `admin123`
 
-## Running the Application
-
-### Option 1: Run Desktop Game Only
-
-```bash
-java -cp "target/RetroKey/WEB-INF/classes;target/RetroKey/WEB-INF/lib/*" com.retrokey.gui.MainFrame
-```
-
-**Note:** On Unix/Linux/Mac, use `:` instead of `;`:
-```bash
-java -cp "target/RetroKey/WEB-INF/classes:target/RetroKey/WEB-INF/lib/*" com.retrokey.gui.MainFrame
-```
-
-### Option 2: Run Web Admin Panel
-
-```bash
-mvn package cargo:run
-```
-
-The admin panel will be available at: **http://localhost:9090/RetroKey/**
-
-Default Admin Credentials:
-- **Username:** `admin`
-- **Password:** `admin123`
-
-### Option 3: Run Both Simultaneously
-
-1. Start the web server in one terminal:
-   ```bash
-   mvn package cargo:run
-   ```
-
-2. Start the desktop game in another terminal:
-   ```bash
-   java -cp "target/RetroKey/WEB-INF/classes;target/RetroKey/WEB-INF/lib/*" com.retrokey.gui.MainFrame
-   ```
+---
 
 ## Project Structure
 
 ```
 RetroKey/
-├── src/
-│   └── main/
-│       ├── java/com/retrokey/
-│       │   ├── admin/          # Admin servlets (login, word management, stats)
-│       │   ├── dao/            # Database access objects
-│       │   ├── gui/            # Swing desktop application
-│       │   ├── model/          # Data models (Word, GameResult, etc.)
-│       │   ├── service/        # Business logic layer
-│       │   └── util/           # Utilities (DB connection, etc.)
-│       └── webapp/
-│           ├── dashboard.jsp   # Admin dashboard
-│           ├── stats.jsp       # Game statistics page
-│           ├── index.jsp       # Login page
-│           └── WEB-INF/
-│               └── web.xml     # Servlet configuration
-├── pom.xml                     # Maven configuration
-└── README.md                   # This file
+├── src/main/java/com/retrokey/
+│   ├── admin/          # Web Controllers (Servlets)
+│   ├── dao/            # Data Access Objects (DB interactions)
+│   ├── gui/            # Swing UI Components
+│   │   ├── theme/      # Theme implementations (Cyberpunk, Matrix, etc.)
+│   │   └── ...         # Panels (Game, Menu, Settings)
+│   ├── model/          # POJOs (Word, GameResult)
+│   └── util/           # Helpers (DBConnection, Config)
+├── src/main/webapp/    # Web Assets
+│   ├── css/            # Stylesheets (Retro/Neon styles)
+│   ├── WEB-INF/        # Web Configuration
+│   └── *.jsp           # Views (Dashboard, Stats, Login)
+├── pom.xml             # Maven Build Configuration
+└── package_app.bat     # Windows Installer Script
 ```
-
-## How to Play
-
-1. **Launch the desktop game**
-2. **Select difficulty level** from the main menu
-3. **Type the mirrored words** correctly and quickly
-4. **Track your score** based on accuracy and speed
-5. **View your results** when the game ends
-6. **Check the leaderboard** on the web admin panel!
-
-## Configuration
-
-### Change Web Server Port
-Edit `pom.xml` and modify the Cargo plugin configuration:
-```xml
-<cargo.servlet.port>9090</cargo.servlet.port>
-```
-
-### Customize Game Words
-Use the web admin panel to add/remove words and set difficulty levels.
-
-## Troubleshooting
-
-**Database Connection Issues:**
-- Verify MySQL is running: `mysql -u root -p`
-- Check credentials in `DBConnection.java`
-- Ensure database `retrokey_db` exists
-
-**Build Failures:**
-- Verify Java 17 is installed: `java -version`
-- Clear Maven cache: `mvn clean`
-- Update dependencies: `mvn dependency:resolve`
-
-
+---
 ## Author
 
-Created by [Manish Kumar & Harsh Kumar]
+Created by **Manish Kumar & Harsh Kumar**
 
 ---
 

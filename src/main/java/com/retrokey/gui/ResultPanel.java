@@ -19,8 +19,8 @@ public class ResultPanel extends RetroBackgroundPanel {
         gbc.gridx = 0;
 
         JLabel titleLabel = new JLabel("GAME OVER", SwingConstants.CENTER);
-        titleLabel.setFont(RetroTheme.TITLE_FONT);
-        titleLabel.setForeground(Color.RED);
+        titleLabel.setFont(RetroTheme.getTitleFont());
+        titleLabel.setForeground(RetroTheme.getError());
         gbc.gridy = 0;
         add(titleLabel, gbc);
 
@@ -43,8 +43,8 @@ public class ResultPanel extends RetroBackgroundPanel {
             feedback = "KEEP PRACTICING!";
 
         JLabel feedbackLabel = new JLabel(feedback, SwingConstants.CENTER);
-        feedbackLabel.setFont(RetroTheme.SUBTITLE_FONT);
-        feedbackLabel.setForeground(RetroTheme.NEON_PINK);
+        feedbackLabel.setFont(RetroTheme.getSubtitleFont());
+        feedbackLabel.setForeground(RetroTheme.getAccentSecondary());
         gbc.gridy = 5;
         add(feedbackLabel, gbc);
 
@@ -57,8 +57,8 @@ public class ResultPanel extends RetroBackgroundPanel {
 
     private void addLabel(String text, GridBagConstraints gbc, int y) {
         JLabel label = new JLabel(text, SwingConstants.CENTER);
-        label.setFont(RetroTheme.TEXT_FONT);
-        label.setForeground(RetroTheme.TEXT_WHITE);
+        label.setFont(RetroTheme.getTextFont());
+        label.setForeground(RetroTheme.getTextPrimary());
         gbc.gridy = y;
         add(label, gbc);
     }

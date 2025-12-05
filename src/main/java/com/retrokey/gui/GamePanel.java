@@ -25,41 +25,41 @@ public class GamePanel extends RetroBackgroundPanel {
         super(new BorderLayout());
         this.mainFrame = mainFrame;
         this.gameEngine = gameEngine;
-        // setBackground(RetroTheme.BACKGROUND_DARK);
+        // setBackground(RetroTheme.getBackground());
 
         JPanel topPanel = new JPanel(new BorderLayout());
         topPanel.setOpaque(false); // Transparent
-        // topPanel.setBackground(RetroTheme.BACKGROUND_DARK);
+        // topPanel.setBackground(RetroTheme.getBackground());
 
         scoreLabel = new JLabel("SCORE: 0");
-        scoreLabel.setFont(RetroTheme.BUTTON_FONT);
-        scoreLabel.setForeground(RetroTheme.NEON_PURPLE);
+        scoreLabel.setFont(RetroTheme.getButtonFont());
+        scoreLabel.setForeground(RetroTheme.getAccentTertiary());
         topPanel.add(scoreLabel, BorderLayout.WEST);
 
         timerLabel = new JLabel("TIME: --");
-        timerLabel.setFont(RetroTheme.BUTTON_FONT);
-        timerLabel.setForeground(RetroTheme.NEON_CYAN);
+        timerLabel.setFont(RetroTheme.getButtonFont());
+        timerLabel.setForeground(RetroTheme.getAccentPrimary());
         topPanel.add(timerLabel, BorderLayout.EAST);
         add(topPanel, BorderLayout.NORTH);
 
         JPanel centerPanel = new JPanel(new GridBagLayout());
         centerPanel.setOpaque(false); // Transparent
-        // centerPanel.setBackground(RetroTheme.BACKGROUND_DARK);
+        // centerPanel.setBackground(RetroTheme.getBackground());
         wordLabel = new JLabel("READY?");
-        wordLabel.setFont(RetroTheme.BIG_WORD_FONT);
-        wordLabel.setForeground(RetroTheme.TEXT_WHITE);
+        wordLabel.setFont(RetroTheme.getBigWordFont());
+        wordLabel.setForeground(RetroTheme.getTextPrimary());
         centerPanel.add(wordLabel);
         add(centerPanel, BorderLayout.CENTER);
 
         JPanel bottomPanel = new JPanel();
         bottomPanel.setOpaque(false); // Transparent
-        // bottomPanel.setBackground(RetroTheme.BACKGROUND_DARK);
+        // bottomPanel.setBackground(RetroTheme.getBackground());
         inputField = new JTextField(20);
-        inputField.setFont(RetroTheme.TITLE_FONT.deriveFont(32f));
-        inputField.setBackground(RetroTheme.BACKGROUND_DARK);
-        inputField.setForeground(RetroTheme.NEON_PINK);
-        inputField.setCaretColor(RetroTheme.NEON_CYAN);
-        inputField.setBorder(BorderFactory.createLineBorder(RetroTheme.NEON_CYAN, 2));
+        inputField.setFont(RetroTheme.getTitleFont().deriveFont(32f));
+        inputField.setBackground(RetroTheme.getBackground());
+        inputField.setForeground(RetroTheme.getAccentSecondary());
+        inputField.setCaretColor(RetroTheme.getAccentPrimary());
+        inputField.setBorder(BorderFactory.createLineBorder(RetroTheme.getAccentPrimary(), 2));
         inputField.setHorizontalAlignment(JTextField.CENTER);
         inputField.setEnabled(false);
         inputField.addActionListener(e -> processInput());
@@ -71,7 +71,33 @@ public class GamePanel extends RetroBackgroundPanel {
         quitButton.addActionListener(e -> endGame());
         topPanel.add(quitButton, BorderLayout.CENTER);
 
+        setupKeyBindings();
+
         startRound();
+    }
+
+    private void setupKeyBindings() {
+        InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        ActionMap am = getActionMap();
+
+        im.put(com.retrokey.util.KeyBindingManager.getInstance()
+                .getKeyStroke(com.retrokey.util.KeyBindingManager.ACTION_QUIT), "quit");
+        am.put("quit", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                endGame();
+            }
+        });
+
+        im.put(com.retrokey.util.KeyBindingManager.getInstance()
+                .getKeyStroke(com.retrokey.util.KeyBindingManager.ACTION_RESTART), "restart");
+        am.put("restart", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // Restart logic (simple reload of panel)
+                mainFrame.showPanel("MENU");
+            }
+        });
     }
 
     private void startRound() {
@@ -83,7 +109,7 @@ public class GamePanel extends RetroBackgroundPanel {
         }
 
         wordLabel.setText(currentWord.getText());
-        wordLabel.setForeground(RetroTheme.TEXT_WHITE);
+        wordLabel.setForeground(RetroTheme.getTextPrimary());
         inputField.setText("");
         inputField.setEnabled(false);
         inputField.requestFocus();
@@ -93,7 +119,7 @@ public class GamePanel extends RetroBackgroundPanel {
             wordDisplayTimer.stop();
         wordDisplayTimer = new Timer(2000, e -> {
             wordLabel.setText("TYPE REVERSED!");
-            wordLabel.setForeground(RetroTheme.NEON_PINK);
+            wordLabel.setForeground(RetroTheme.getAccentSecondary());
             inputField.setEnabled(true);
             inputField.requestFocus();
             startTimer();
@@ -132,7 +158,7 @@ public class GamePanel extends RetroBackgroundPanel {
                     if (remaining < 3000)
                         timerLabel.setForeground(Color.RED);
                     else
-                        timerLabel.setForeground(RetroTheme.NEON_CYAN);
+                        timerLabel.setForeground(RetroTheme.getAccentPrimary());
                 }
             }
         });

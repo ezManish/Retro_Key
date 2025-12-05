@@ -1,13 +1,17 @@
 package com.retrokey.gui;
 
 import com.formdev.flatlaf.FlatDarkLaf;
+import com.retrokey.gui.theme.Theme;
+import com.retrokey.gui.theme.ThemeManager;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class MainFrame extends JFrame {
+public class MainFrame extends JFrame implements ThemeManager.ThemeChangeListener {
     private CardLayout cardLayout;
     private JPanel mainPanel;
+    private MenuPanel menuPanel;
+    private SettingsPanel settingsPanel;
 
     public MainFrame() {
         setTitle("RetroKey - Mirror Typing Challenge");
@@ -15,23 +19,48 @@ public class MainFrame extends JFrame {
         setSize(800, 600);
         setLocationRelativeTo(null);
 
-        try {
-            UIManager.setLookAndFeel(new FlatDarkLaf());
-            // Override defaults with our theme
-            UIManager.put("Panel.background", RetroTheme.BACKGROUND_DARK);
-            UIManager.put("Label.foreground", RetroTheme.TEXT_WHITE);
-            UIManager.put("TextField.background", RetroTheme.BACKGROUND_DARK);
-            UIManager.put("TextField.foreground", RetroTheme.NEON_CYAN);
-            UIManager.put("TextField.caretForeground", RetroTheme.NEON_PINK);
-        } catch (Exception ex) {
-            System.err.println("Failed to initialize LaF");
-        }
+        // Initialize Theme Manager
+        ThemeManager.getInstance().addListener(this);
+        applyTheme(ThemeManager.getInstance().getTheme());
 
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
-        mainPanel.setBackground(RetroTheme.BACKGROUND_DARK);
+        mainPanel.setBackground(RetroTheme.getBackground());
+
+        menuPanel = new MenuPanel(this);
+        settingsPanel = new SettingsPanel(this);
+
+        addPanel(menuPanel, "MENU");
+        addPanel(settingsPanel, "SETTINGS");
 
         add(mainPanel);
+    }
+
+    private void applyTheme(Theme theme) {
+        try {
+            // Update UIManager defaults if needed, though we mostly use RetroTheme getters
+            UIManager.put("Panel.background", theme.getBackground());
+            UIManager.put("Label.foreground", theme.getTextPrimary());
+            UIManager.put("TextField.background", theme.getBackground());
+            UIManager.put("TextField.foreground", theme.getAccentPrimary());
+            UIManager.put("TextField.caretForeground", theme.getAccentSecondary());
+
+            if (mainPanel != null) {
+                mainPanel.setBackground(theme.getBackground());
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    @Override
+    public void onThemeChanged(Theme newTheme) {
+        applyTheme(newTheme);
+        if (menuPanel != null)
+            menuPanel.refreshTheme();
+        if (settingsPanel != null)
+            settingsPanel.refreshUI();
+        SwingUtilities.updateComponentTreeUI(this);
     }
 
     public void showPanel(String name) {
@@ -43,9 +72,14 @@ public class MainFrame extends JFrame {
     }
 
     public static void main(String[] args) {
+        try {
+            UIManager.setLookAndFeel(new FlatDarkLaf());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
         SwingUtilities.invokeLater(() -> {
             MainFrame frame = new MainFrame();
-            frame.addPanel(new MenuPanel(frame), "MENU");
             frame.showPanel("MENU");
             frame.setVisible(true);
         });

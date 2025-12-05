@@ -9,19 +9,16 @@
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
                 <title>Game Stats - RetroKey</title>
                 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-                <style>
-                    .navbar-brand {
-                        font-family: 'Courier New', monospace;
-                        font-weight: bold;
-                        color: #d63384 !important;
-                    }
-                </style>
+                <link href="${pageContext.request.contextPath}/css/style.css?v=2" rel="stylesheet">
+                <link rel="stylesheet"
+                    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
             </head>
 
-            <body class="bg-light">
-                <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+            <body>
+
+                <nav class="navbar navbar-expand-lg navbar-dark mb-4">
                     <div class="container">
-                        <a class="navbar-brand" href="#">RETRO KEY +</a>
+                        <a class="navbar-brand brand-logo" href="#">RETRO KEY +</a>
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                             data-bs-target="#navbarNav">
                             <span class="navbar-toggler-icon"></span>
@@ -29,33 +26,38 @@
                         <div class="collapse navbar-collapse" id="navbarNav">
                             <ul class="navbar-nav me-auto">
                                 <li class="nav-item"><a class="nav-link"
-                                        href="${pageContext.request.contextPath}/dashboard.jsp">Dashboard</a></li>
-                                <li class="nav-item"><a class="nav-link active" href="#">Game Stats</a></li>
+                                        href="${pageContext.request.contextPath}/dashboard.jsp">DASHBOARD</a></li>
+                                <li class="nav-item"><a class="nav-link active" href="#">GAME STATS</a></li>
                             </ul>
                             <ul class="navbar-nav">
                                 <li class="nav-item"><a class="nav-link"
-                                        href="${pageContext.request.contextPath}/index.jsp">Logout</a></li>
+                                        href="${pageContext.request.contextPath}/index.jsp">LOGOUT</a></li>
                             </ul>
                         </div>
                     </div>
                 </nav>
+
                 <div class="container">
-                    <div class="card shadow-sm">
-                        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
-                            <h4 class="mb-0">Top 10 High Scores</h4>
-                            <a href="${pageContext.request.contextPath}/dashboard.jsp" class="btn btn-sm btn-light">Back
-                                to Dashboard</a>
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center py-3">
+                            <h4 class="mb-0 d-flex align-items-center" style="color: var(--neon-purple);">
+                                <i class="bi bi-trophy-fill me-2"></i> TOP 10 HIGH SCORES
+                            </h4>
+                            <a href="${pageContext.request.contextPath}/dashboard.jsp"
+                                class="btn btn-outline-light px-4" style="border-color: var(--glass-border);">
+                                <i class="bi bi-arrow-left me-2"></i> BACK TO DASHBOARD
+                            </a>
                         </div>
                         <div class="card-body p-0">
                             <div class="table-responsive">
-                                <table class="table table-hover mb-0">
-                                    <thead class="table-light">
+                                <table class="table table-hover mb-0 align-middle">
+                                    <thead>
                                         <tr>
-                                            <th>Rank</th>
-                                            <th>Player ID</th>
-                                            <th>Score</th>
-                                            <th>Accuracy</th>
-                                            <th>Date</th>
+                                            <th class="py-3 ps-4">RANK</th>
+                                            <th class="py-3">PLAYER ID</th>
+                                            <th class="py-3">SCORE</th>
+                                            <th class="py-3">ACCURACY</th>
+                                            <th class="py-3">DATE</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -65,45 +67,72 @@
                                                 int rank = 1;
                                                 for (GameResult result : topScores) {
                                                 String rowClass = "";
-                                                if (rank == 1) rowClass = "table-warning fw-bold";
-                                                else if (rank == 2) rowClass = "table-secondary";
-                                                else if (rank == 3) rowClass = "table-danger";
+                                                String rankColor = "var(--text-secondary)";
+                                                String rankIcon = "";
+
+                                                if (rank == 1) {
+                                                rowClass = "fw-bold";
+                                                rankColor = "#FFD700"; // Gold
+                                                rankIcon = "<i class='bi bi-trophy-fill text-warning me-1'></i>";
+                                                } else if (rank == 2) {
+                                                rankColor = "#C0C0C0"; // Silver
+                                                rankIcon = "<i class='bi bi-award-fill text-secondary me-1'></i>";
+                                                } else if (rank == 3) {
+                                                rankColor = "#CD7F32"; // Bronze
+                                                rankIcon = "<i class='bi bi-award text-danger me-1'></i>";
+                                                }
+
                                                 String progressStyle = "width: " + result.getAccuracy() + "%;";
-                                                %>
-                                                <tr class="<%= rowClass %>">
-                                                    <td>#<%= rank++ %>
-                                                    </td>
-                                                    <td>Player <%= result.getPlayerId() %>
-                                                    </td>
-                                                    <td>
-                                                        <%= result.getScore() %>
-                                                    </td>
-                                                    <td>
-                                                        <div class="progress" style="height: 20px;">
-                                                            <div class="progress-bar bg-success" role="progressbar"
-                                                                style="<%= progressStyle %>"
-                                                                aria-valuenow="<%= result.getAccuracy() %>"
-                                                                aria-valuemin="0" aria-valuemax="100">
-                                                                <%= String.format("%.1f%%", result.getAccuracy()) %>
+                                                String barColor = "bg-success";
+                                                if (result.getAccuracy() < 50) { barColor="bg-danger" ; } else if
+                                                    (result.getAccuracy() < 80) { barColor="bg-warning" ; } String
+                                                    rankStyle="color: " + rankColor + "; font-size: 1.1rem;" ; %>
+                                                    <tr class="<%= rowClass %>">
+                                                        <td class="ps-4" style="<%= rankStyle %>">
+                                                            <%= rankIcon %>#<%= rank++ %>
+                                                        </td>
+                                                        <td>PLAYER <%= result.getPlayerId() %>
+                                                        </td>
+                                                        <td
+                                                            style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif; font-size: 1.2rem;">
+                                                            <%= result.getScore() %>
+                                                        </td>
+                                                        <td style="width: 25%;">
+                                                            <div class="d-flex align-items-center">
+                                                                <div class="progress flex-grow-1 me-2"
+                                                                    style="height: 8px; background: rgba(255,255,255,0.1);">
+                                                                    <div class="progress-bar <%= barColor %>"
+                                                                        role="progressbar" style="<%= progressStyle %>"
+                                                                        aria-valuenow="<%= result.getAccuracy() %>"
+                                                                        aria-valuemin="0" aria-valuemax="100">
+                                                                    </div>
+                                                                </div>
+                                                                <span class="small text-muted">
+                                                                    <%= String.format("%.0f%%", result.getAccuracy()) %>
+                                                                </span>
                                                             </div>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <%= result.getPlayedAt() %>
-                                                    </td>
-                                                </tr>
-                                                <% } } else { %>
-                                                    <tr>
-                                                        <td colspan="5" class="text-center py-4">No games played yet!
+                                                        </td>
+                                                        <td style="color: var(--text-secondary);">
+                                                            <%= result.getPlayedAt() %>
                                                         </td>
                                                     </tr>
-                                                    <% } %>
+                                                    <% } } else { %>
+                                                        <tr>
+                                                            <td colspan="5" class="text-center py-5"
+                                                                style="color: var(--text-secondary);">
+                                                                <i class="bi bi-controller display-4 d-block mb-3"
+                                                                    style="opacity: 0.5;"></i>
+                                                                NO GAMES PLAYED YET!
+                                                            </td>
+                                                        </tr>
+                                                        <% } %>
                                     </tbody>
                                 </table>
                             </div>
                         </div>
                     </div>
                 </div>
+
                 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
             </body>
 

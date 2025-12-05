@@ -14,71 +14,99 @@ public class MenuPanel extends RetroBackgroundPanel {
     private JTextField usernameField;
     private JComboBox<String> difficultyCombo;
 
+    // UI Components to refresh
+    private JLabel titleLabel;
+    private JLabel subtitleLabel;
+    private JLabel userLabel;
+    private JLabel diffLabel;
+    private JButton startButton;
+    private JButton settingsButton;
+    private JButton exitButton;
+
     public MenuPanel(MainFrame mainFrame) {
         super(new GridBagLayout());
         this.mainFrame = mainFrame;
-        // setBackground(RetroTheme.BACKGROUND_DARK); // Removed to show retro grid
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(15, 15, 15, 15);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        JLabel titleLabel = new JLabel("RETRO KEY", SwingConstants.CENTER);
-        titleLabel.setFont(RetroTheme.TITLE_FONT);
-        titleLabel.setForeground(RetroTheme.NEON_PINK);
+        titleLabel = new JLabel("RETRO KEY", SwingConstants.CENTER);
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.gridwidth = 2;
         add(titleLabel, gbc);
 
-        JLabel subtitleLabel = new JLabel("MIRROR TYPING CHALLENGE", SwingConstants.CENTER);
-        subtitleLabel.setFont(RetroTheme.SUBTITLE_FONT);
-        subtitleLabel.setForeground(RetroTheme.NEON_CYAN);
+        subtitleLabel = new JLabel("MIRROR TYPING CHALLENGE", SwingConstants.CENTER);
         gbc.gridy = 1;
         add(subtitleLabel, gbc);
 
-        JLabel userLabel = new JLabel("ENTER USERNAME:");
-        userLabel.setFont(RetroTheme.TEXT_FONT);
-        userLabel.setForeground(RetroTheme.TEXT_WHITE);
+        userLabel = new JLabel("ENTER USERNAME:");
         gbc.gridy = 2;
         gbc.gridwidth = 1;
         add(userLabel, gbc);
 
         usernameField = new JTextField(15);
-        usernameField.setFont(RetroTheme.TEXT_FONT);
-        usernameField.setBorder(BorderFactory.createLineBorder(RetroTheme.NEON_PURPLE, 1));
         gbc.gridx = 1;
         add(usernameField, gbc);
 
-        JLabel diffLabel = new JLabel("DIFFICULTY:");
-        diffLabel.setFont(RetroTheme.TEXT_FONT);
-        diffLabel.setForeground(RetroTheme.TEXT_WHITE);
+        diffLabel = new JLabel("DIFFICULTY:");
         gbc.gridx = 0;
         gbc.gridy = 3;
         add(diffLabel, gbc);
 
         String[] difficulties = { "DYNAMIC (AUTO)", "EASY", "MEDIUM", "HARD" };
         difficultyCombo = new JComboBox<>(difficulties);
-        difficultyCombo.setFont(RetroTheme.TEXT_FONT);
-        difficultyCombo.setBackground(RetroTheme.BACKGROUND_DARK);
-        difficultyCombo.setForeground(RetroTheme.NEON_CYAN);
-        // Custom renderer for combobox to match theme better could be added here
         gbc.gridx = 1;
         add(difficultyCombo, gbc);
 
-        JButton startButton = new JButton("START GAME");
-        RetroTheme.applyButtonStyling(startButton);
+        startButton = new JButton("START GAME");
         startButton.addActionListener(e -> startGame());
         gbc.gridx = 0;
         gbc.gridy = 4;
         gbc.gridwidth = 2;
         add(startButton, gbc);
 
-        JButton exitButton = new JButton("EXIT");
-        RetroTheme.applyButtonStyling(exitButton);
-        exitButton.addActionListener(e -> System.exit(0));
+        settingsButton = new JButton("SETTINGS");
+        settingsButton.addActionListener(e -> mainFrame.showPanel("SETTINGS"));
         gbc.gridy = 5;
+        add(settingsButton, gbc);
+
+        exitButton = new JButton("EXIT");
+        exitButton.addActionListener(e -> System.exit(0));
+        gbc.gridy = 6;
         add(exitButton, gbc);
+
+        refreshTheme();
+    }
+
+    public void refreshTheme() {
+        titleLabel.setFont(RetroTheme.getTitleFont());
+        titleLabel.setForeground(RetroTheme.getAccentSecondary()); // Pink
+
+        subtitleLabel.setFont(RetroTheme.getButtonFont()); // Use button font for subtitle
+        subtitleLabel.setForeground(RetroTheme.getAccentPrimary()); // Cyan
+
+        userLabel.setFont(RetroTheme.getButtonFont());
+        userLabel.setForeground(RetroTheme.getTextPrimary());
+
+        usernameField.setFont(RetroTheme.getButtonFont());
+        usernameField.setBorder(BorderFactory.createLineBorder(RetroTheme.getAccentTertiary(), 1));
+        usernameField.setBackground(RetroTheme.getBackground());
+        usernameField.setForeground(RetroTheme.getAccentPrimary());
+
+        diffLabel.setFont(RetroTheme.getButtonFont());
+        diffLabel.setForeground(RetroTheme.getTextPrimary());
+
+        difficultyCombo.setFont(RetroTheme.getButtonFont());
+        difficultyCombo.setBackground(RetroTheme.getBackground());
+        difficultyCombo.setForeground(RetroTheme.getAccentPrimary());
+
+        RetroTheme.applyButtonStyling(startButton);
+        RetroTheme.applyButtonStyling(settingsButton);
+        RetroTheme.applyButtonStyling(exitButton);
+
+        repaint();
     }
 
     private void startGame() {
