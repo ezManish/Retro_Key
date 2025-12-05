@@ -1,6 +1,5 @@
 # RetroKey - Mirror Typing Challenge
 
-![RetroKey Banner](https://via.placeholder.com/1200x300/0a0a0a/00ffff?text=RetroKey+Mirror+Typing+Challenge)
 
 > **Challenge your brain with mirror-reversed text in a stunning neon-soaked environment.**
 
@@ -50,18 +49,6 @@ Manage the game backend with a beautiful, responsive web interface.
 ### Build & Tools
 *   **Apache Maven**: Dependency management and build automation.
 *   **JUnit 4**: Unit testing framework.
-
----
-
-## Screenshots
-
-| Desktop Game - Gameplay | Desktop Game - Menu |
-|:---:|:---:|
-| ![Gameplay](https://via.placeholder.com/400x300/111/0ff?text=Gameplay+Shot) | ![Menu](https://via.placeholder.com/400x300/111/f0f?text=Menu+Shot) |
-
-| Admin Dashboard | Stats Overview |
-|:---:|:---:|
-| ![Dashboard](https://via.placeholder.com/400x300/000/0f0?text=Admin+Dashboard) | ![Stats](https://via.placeholder.com/400x300/000/ff0?text=Stats+Page) |
 
 ---
 
@@ -172,3 +159,4 @@ Created by **Manish Kumar & Harsh Kumar**
 ---
 
 **Enjoy the RetroKey typing challenge!**
+
